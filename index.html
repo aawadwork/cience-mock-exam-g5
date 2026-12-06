@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 5 Science Mock Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --space:#0B1230; --space2:#162050; --card:#ffffff; --ink:#19213C; --soft:#5C6788;
+  --blue:#2B6CF6; --sky:#56C2F5; --amber:#FFC23C; --green:#19A974; --red:#E2573F;
+  --line:#E6EAF4; --wash:#F4F7FD;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);
+  background:radial-gradient(1100px 700px at 18% -10%,#27357A 0%,transparent 60%),
+             radial-gradient(900px 600px at 95% 0%,#124B7A 0%,transparent 55%),
+             linear-gradient(180deg,var(--space) 0%,var(--space2) 100%);
+  background-attachment:fixed;min-height:100%;padding:0 14px 50px;
+}
+h1,h2,h3,.disp{font-family:"Baloo 2",Nunito,sans-serif;letter-spacing:.2px}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+#stars i{position:absolute;background:#fff;border-radius:50%;opacity:.7;animation:tw 3.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.9;transform:scale(1)}}
+.wrap{position:relative;z-index:1;max-width:880px;margin:0 auto}
+
+/* ---------- header ---------- */
+header{display:flex;align-items:center;gap:12px;padding:20px 4px 16px;color:#fff}
+header .logo{width:44px;height:44px;flex:0 0 44px}
+header b{font-size:17px;display:block;font-family:"Baloo 2",sans-serif}
+header small{font-size:12.5px;opacity:.75}
+.tabs{margin-left:auto;display:flex;gap:6px;background:rgba(255,255,255,.1);padding:4px;border-radius:999px}
+.tabs button{font:700 13px Nunito,sans-serif;color:#D9E2F5;background:none;border:0;padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--blue)}
+
+/* ---------- card ---------- */
+.card{background:var(--card);border-radius:26px;padding:26px 26px 28px;box-shadow:0 26px 60px rgba(5,10,35,.38)}
+.hide{display:none !important}
+
+/* ---------- start ---------- */
+.hero{display:flex;gap:18px;align-items:center}
+.hero .txt{flex:1;min-width:0}
+.chip{display:inline-block;background:#EAF1FF;color:var(--blue);font-weight:800;font-size:12px;
+  padding:6px 13px;border-radius:999px;letter-spacing:.6px}
+.hero h1{font-size:clamp(28px,5.6vw,42px);line-height:1.08;margin:12px 0 8px;color:#132051}
+.hero p{color:var(--soft);font-size:15.5px;line-height:1.5}
+.mascot{width:140px;height:150px;flex:0 0 140px}
+@media(max-width:620px){.mascot{width:104px;height:112px;flex-basis:104px}}
+.form{display:grid;grid-template-columns:1fr 150px;gap:12px;margin:20px 0 14px}
+@media(max-width:520px){.form{grid-template-columns:1fr}}
+label{display:block;font-size:12px;font-weight:800;color:var(--soft);letter-spacing:.5px;margin-bottom:5px}
+input,select{width:100%;font:700 16px Nunito,sans-serif;color:var(--ink);padding:13px 14px;
+  border:2px solid var(--line);border-radius:14px;background:#fff;outline:none}
+input:focus,select:focus{border-color:var(--blue)}
+.go{width:100%;font:800 18px "Baloo 2",sans-serif;color:#fff;border:0;cursor:pointer;
+  background:linear-gradient(90deg,var(--blue),#4F8BFF);padding:16px;border-radius:16px;
+  box-shadow:0 10px 22px rgba(43,108,246,.34);transition:transform .12s}
+.go:active{transform:translateY(2px)}
+.ghost{font:800 15px "Baloo 2",sans-serif;color:var(--blue);background:#EAF1FF;border:0;
+  padding:14px 20px;border-radius:14px;cursor:pointer}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.facts span{background:var(--wash);border:1px solid var(--line);color:var(--soft);
+  font-size:13px;font-weight:700;padding:8px 13px;border-radius:999px}
+.facts b{color:var(--ink)}
+.note{color:#8C96B4;font-size:12.5px;margin-top:12px;text-align:center}
+
+/* ---------- quiz ---------- */
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.cnt{font:800 13px Nunito,sans-serif;color:var(--soft);white-space:nowrap}
+.tube{flex:1;height:12px;background:var(--wash);border-radius:999px;overflow:hidden}
+.tube i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--sky),var(--blue));transition:width .35s}
+.pts{font:800 14px Nunito,sans-serif;color:var(--amber);white-space:nowrap}
+.topic{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.topic span{font-size:11.5px;font-weight:800;letter-spacing:.5px;padding:5px 11px;border-radius:999px}
+.t-ex{background:#132051;color:#fff}
+.t-u1{background:#FFF1DB;color:#9A5B15}
+.t-u4{background:#EDE9FD;color:#5B4B8A}
+.qt{font-size:clamp(19px,3.3vw,25px);line-height:1.3;color:#132051;margin-bottom:14px}
+.fig{background:var(--wash);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:16px;overflow-x:auto}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;
+  background:#fff;border:2px solid var(--line);border-radius:16px;padding:13px 15px;
+  font:700 16px Nunito,sans-serif;color:var(--ink);transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#F7FAFF}
+.opt .ltr{flex:0 0 32px;height:32px;border-radius:10px;background:var(--wash);color:var(--soft);
+  display:flex;align-items:center;justify-content:center;font:800 15px Nunito,sans-serif}
+.opt.ok{border-color:var(--green);background:#EBFAF3}
+.opt.ok .ltr{background:var(--green);color:#fff}
+.opt.no{border-color:var(--red);background:#FDF0ED}
+.opt.no .ltr{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{display:flex;gap:14px;align-items:flex-start;margin-top:16px;padding:15px 16px;border-radius:18px}
+.fb.good{background:#EBFAF3;border:2px solid #BCEBD6}
+.fb.bad{background:#FFF6EE;border:2px solid #FBDCC2}
+.fb svg{width:56px;height:60px;flex:0 0 56px}
+.fb h3{font-size:19px;margin-bottom:3px}
+.fb p{font-size:14.5px;line-height:1.5;color:#4A5578}
+.next{margin-top:16px}
+
+/* ---------- result ---------- */
+.res{text-align:center}
+.res .mascot{margin:0 auto 6px;display:block;width:156px;height:166px}
+.big{font-family:"Baloo 2",sans-serif;font-size:62px;line-height:1;color:var(--blue);margin:4px 0}
+.big small{font-size:24px;color:var(--soft)}
+.stars{font-size:28px;letter-spacing:4px;margin:2px 0 8px}
+.row{display:flex;gap:10px;justify-content:center;margin:18px 0 6px;flex-wrap:wrap}
+.rv{margin-top:22px;text-align:left;border-top:2px dashed var(--line);padding-top:16px}
+.rv h3{font-size:18px;margin-bottom:10px;color:#132051}
+.rvi{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.rvi .m{flex:0 0 26px;height:26px;border-radius:9px;color:#fff;display:flex;align-items:center;
+  justify-content:center;font-weight:800;font-size:14px}
+.rvi .m.y{background:var(--green)} .rvi .m.n{background:var(--red)}
+.rvi b{color:#132051} .rvi em{font-style:normal;color:var(--soft)}
+
+/* ---------- booklet ---------- */
+.bk h2{font-size:26px;color:#132051;margin-bottom:4px}
+.bk .sub{color:var(--soft);font-size:14.5px;margin-bottom:18px}
+.unit{display:flex;align-items:center;gap:10px;margin:22px 0 12px}
+.unit .n{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font:800 16px Nunito,sans-serif;color:#fff}
+.unit h3{font-size:20px;color:#132051}
+.kcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:11px}
+.kc{background:var(--wash);border:1px solid var(--line);border-left-width:5px;border-radius:14px;padding:12px 14px}
+.kc .t{font:800 13.5px Nunito,sans-serif;color:#132051;margin-bottom:5px}
+.kc .t i{font-style:normal;color:var(--soft);font-size:11.5px;margin-left:5px;white-space:nowrap}
+.kc p{font-size:13.5px;line-height:1.5;color:#44507A}
+.kc b{color:#132051}
+.panel{background:#132051;color:#fff;border-radius:18px;padding:18px 20px;margin-bottom:6px}
+.panel h3{font-size:19px;margin-bottom:9px}
+.panel ul{list-style:none;display:grid;gap:7px}
+.panel li{font-size:14.5px;line-height:1.45;padding-left:20px;position:relative;color:#D7E0F4}
+.panel li:before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+details{border:2px solid var(--line);border-radius:16px;padding:0;margin-top:20px;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:15px 18px;font:800 16px Nunito,sans-serif;
+  color:#132051;background:var(--wash);display:flex;align-items:center;gap:9px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"▾";margin-left:auto;color:var(--soft)}
+details[open] summary:after{content:"▴"}
+.key{padding:6px 18px 16px}
+.ki{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.ki:last-child{border-bottom:0}
+.ki .ex{flex:0 0 42px;font-weight:800;color:var(--blue);font-size:13px;padding-top:2px}
+.ki .ans{flex:0 0 26px;height:26px;border-radius:9px;background:var(--green);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.ki b{color:#132051} .ki em{font-style:normal;color:var(--soft);display:block;margin-top:2px;font-size:13.5px}
+.dl{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.dl a{flex:1;min-width:220px;display:flex;align-items:center;gap:11px;text-decoration:none;
+  background:var(--wash);border:2px solid var(--line);border-radius:16px;padding:13px 15px;color:var(--ink)}
+.dl a:hover{border-color:var(--blue)}
+.dl .ic{width:34px;height:34px;border-radius:10px;background:var(--blue);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.dl b{display:block;font-size:14.5px} .dl span{font-size:12.5px;color:var(--soft)}
+
+/* ---------- table ---------- */
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:#132051;color:#fff;font-weight:800;padding:8px 10px;text-align:center;font-size:12.5px}
+td{padding:7px 10px;text-align:center;border-bottom:1px solid var(--line);font-weight:600}
+tr:nth-child(even) td{background:#fff}
+footer{text-align:center;color:#93A0C4;font-size:12.5px;padding:18px 6px 0}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="wrap">
+<header>
+  <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+    <circle cx="24" cy="24" r="22" fill="#2B6CF6"/>
+    <ellipse cx="24" cy="24" rx="21" ry="8" fill="none" stroke="#FFC23C" stroke-width="3" transform="rotate(-20 24 24)"/>
+    <circle cx="24" cy="24" r="11" fill="#56C2F5"/>
+  </svg>
+  <div>
+    <b>Al Nebras Boys School &middot; Cycle 2</b>
+    <small>Grade 5 General Science &middot; Term 1 &middot; Mr. Saeid Soliman</small>
+  </div>
+  <nav class="tabs">
+    <button id="tabExam" class="on" type="button">Mock exam</button>
+    <button id="tabBook" type="button">Revision booklet</button>
+  </nav>
+</header>
+
+<!-- ======================= START ======================= -->
+<section id="start" class="card">
+  <div class="hero">
+    <div class="txt">
+      <span class="chip">&#10022; EXPLORE &middot; DISCOVER &middot; ACHIEVE &#10022;</span>
+      <h1>Science Mock Exam</h1>
+      <p>20 questions to get you ready for the End of Term 1 exam: matter and its properties, mixtures, changes, Earth&rsquo;s gravity, day and night, and the solar system.</p>
+    </div>
+    <svg class="mascot" id="m1" viewBox="0 0 180 180" aria-label="Orbit the planet"></svg>
+  </div>
+  <form class="form" id="f" autocomplete="off">
+    <div><label for="nm">Your name</label><input id="nm" required placeholder="Type your name"></div>
+    <div><label for="sec">Class</label>
+      <select id="sec"><option>5A</option><option>5B</option><option>5C</option><option>5D</option><option>5E</option></select></div>
+  </form>
+  <button class="go" id="goBtn" type="submit" form="f">Start the exam &#128640;</button>
+  <div class="facts">
+    <span><b>20</b> questions</span><span><b>3</b> marks each</span><span><b>60</b> marks</span>
+    <span>answer and see the reason at once</span>
+  </div>
+  <p class="note">Same shape as the real electronic part &middot; try it as many times as you like</p>
+</section>
+
+<!-- ======================= QUIZ ======================= -->
+<section id="quiz" class="card hide">
+  <div class="bar">
+    <span class="cnt" id="cnt">1 / 20</span>
+    <div class="tube"><i id="prog"></i></div>
+    <span class="pts" id="pts">&#11088; 0</span>
+  </div>
+  <div class="topic" id="topic"></div>
+  <h2 class="qt" id="qt"></h2>
+  <div class="fig hide" id="fig"></div>
+  <div class="opts" id="opts"></div>
+  <div class="fb hide" id="fb"><svg id="m2" viewBox="0 0 180 180"></svg><div><h3 id="fbt"></h3><p id="fbx"></p></div></div>
+  <button class="go next hide" id="next" type="button">Next question &rarr;</button>
+</section>
+
+<!-- ======================= RESULT ======================= -->
+<section id="result" class="card res hide">
+  <svg class="mascot" id="m3" viewBox="0 0 180 180"></svg>
+  <h2 id="rName" style="font-size:28px;color:#132051"></h2>
+  <div class="big" id="rScore"></div>
+  <div class="stars" id="rStars"></div>
+  <p id="rMsg" style="font-weight:800;color:#132051;font-size:17px"></p>
+  <p class="note" id="best"></p>
+  <div class="row">
+    <button class="ghost" id="again" type="button">Try again &#128260;</button>
+    <button class="ghost" id="toBook" type="button">Open the revision booklet</button>
+    <button class="ghost" id="home" type="button">New student</button>
+  </div>
+  <div class="rv" id="rv"></div>
+</section>
+
+<!-- ======================= BOOKLET ======================= -->
+<section id="book" class="card bk hide">
+  <h2>Revision booklet</h2>
+  <p class="sub">Everything the End of Term 1 exam can ask you &mdash; one box for each exam question.</p>
+
+  <div class="panel">
+    <h3>The exam at a glance</h3>
+    <ul>
+      <li><b>Writing part</b> &mdash; on paper, 9:00 &ndash; 10:30. Four questions, 10 marks each = 40 marks.</li>
+      <li><b>Electronic part</b> &mdash; on the device, 10:30 &ndash; 11:30. Twenty questions, 3 marks each = 60 marks.</li>
+      <li>Total <b>100 marks</b>. A scientific calculator is allowed.</li>
+      <li>From <b>Unit 1: Investigating Matter</b> and <b>Unit 4: Earth and Space</b>.</li>
+    </ul>
+  </div>
+
+  <div class="unit"><span class="n" style="background:#C97A33">1</span><h3>Unit 1 &middot; Investigating Matter</h3></div>
+  <div class="kcards" id="u1"></div>
+
+  <div class="unit"><span class="n" style="background:#5B4B8A">4</span><h3>Unit 4 &middot; Earth and Space</h3></div>
+  <div class="kcards" id="u4"></div>
+
+  <div class="unit"><span class="n" style="background:#2B6CF6">&#9998;</span><h3>The four writing questions</h3></div>
+  <div class="kcards" id="uw"></div>
+
+  <div class="panel" style="margin-top:22px;background:#0F7B52">
+    <h3>Five habits that win marks</h3>
+    <ul>
+      <li>Read the question <b>twice</b> and underline the key word (<i>NOT</i>, <i>most likely</i>, <i>physical</i>, <i>chemical</i>).</li>
+      <li>In an either-or question, test <b>both</b> printed choices against what you know before you circle one.</li>
+      <li>Never leave a blank. A guess can be right; a blank is always zero.</li>
+      <li>In the writing part, write <b>full sentences</b> and use the words from the word bank.</li>
+      <li>If you finish early, go back to the questions you were unsure about.</li>
+    </ul>
+  </div>
+
+  <details>
+    <summary>&#128273; Answer key &mdash; the 20 mock exam questions</summary>
+    <div class="key" id="key"></div>
+  </details>
+
+  <div class="dl hide" id="dl">
+    <a href="booklet.pdf" download><span class="ic">PDF</span><span><b>Revision booklet</b><span>Notes for all 24 exam questions + the 20-question practice paper</span></span></a>
+    <a href="answer-key.pdf" download><span class="ic">PDF</span><span><b>Answer key</b><span>The correct answer and the reason for all 20 questions</span></span></a>
+  </div>
+  <div class="row" style="justify-content:flex-start;margin-top:16px">
+    <button class="ghost" id="copyKey" type="button">Copy the answer key</button>
+    <button class="ghost" id="bookToExam" type="button">Back to the mock exam</button>
+  </div>
+  <p class="note" style="text-align:left">Your teacher also has this booklet and the answer key as a PDF you can print.</p>
+</section>
+
+<footer>Grade 5 General Science &middot; End of Term 1 Revision &middot; Al Nebras Boys School &ndash; Cycle 2 &middot; 2026/2027</footer>
+</div>
+<script>
+const QUESTIONS = [
+{ex:"Q1", topic:"Physical properties", unit:1,
+ q:"A ball is round, light and has a mass of 50 g. These are all…",
+ o:["physical properties","chemical properties","chemical changes","signs of a chemical change"], a:0,
+ why:"Round, light and 50 g can all be observed or measured without changing the ball into anything new."},
+{ex:"Q2", topic:"Conductivity, magnetism, reflectivity, solubility", unit:1,
+ q:"Ahmed tested a material. It is a good conductor of heat and electricity, it rusts in air and water, and it is attracted to a magnet. What could the material be?",
+ o:["iron","coal","rubber","plastic"], a:0,
+ why:"Only a metal conducts and is magnetic. Iron is the metal that rusts."},
+{ex:"Q3", topic:"Homogeneous and heterogeneous mixtures", unit:1,
+ q:"Noora stirs a spoon of sugar into a glass of water until she cannot see the sugar any more. What kind of mixture has she made?",
+ o:["a heterogeneous mixture","a homogeneous mixture","a new substance","a suspension"], a:1,
+ why:"The sugar is spread evenly and you cannot see the parts, so the mixture is homogeneous."},
+{ex:"Q4", topic:"Solutions", unit:1,
+ q:"Salt dissolves in water to make salt water. Which substance is the solute?",
+ o:["water","the glass","air","salt"], a:3,
+ why:"The solute is the substance that dissolves. The water it dissolves in is the solvent."},
+{ex:"Q5", topic:"Chemical change", unit:1,
+ q:"Which change makes new matter with different properties?",
+ o:["folding a piece of paper","baking a cake","cutting an apple","freezing juice"], a:1,
+ why:"Baking turns the batter into cake – a new substance. The other three only change shape or state."},
+{ex:"Q6", topic:"Signs of a chemical change", unit:1,
+ q:"An iron chain left in the rain turns orange-brown. Which sign of a chemical change is this?",
+ o:["temperature change","change in colour","formation of a gas","change in odour"], a:1,
+ why:"Rust is a new substance, and the clue you can see is the new colour."},
+{ex:"Q7", topic:"Solids, liquids and gases", unit:1,
+ q:"Which state of matter has no definite shape and no definite volume?",
+ o:["gas","liquid","solid","ice"], a:0,
+ why:"A gas spreads out to fill its whole container, so it keeps neither shape nor volume."},
+{ex:"Q8", topic:"Earth’s gravity", unit:4,
+ q:"Gravity is a ________ of attraction, or pull, between any two objects.",
+ o:["light","force","sound","heat"], a:1,
+ why:"Gravity is a force. On Earth it pulls everything toward the centre of Earth."},
+{ex:"Q9", topic:"Day and night", unit:4,
+ q:"Why does the Sun seem to rise in the east and set in the west?",
+ o:["The Sun moves around Earth every day.","The Moon moves the Sun.","The Sun gets closer to Earth.","Earth spins (rotates) on its axis."], a:3,
+ why:"Earth turns once every 24 hours. The Sun only looks like it is moving."},
+{ex:"Q10", topic:"The Milky Way galaxy", unit:4,
+ q:"What is a galaxy?",
+ o:["one star and the planets that orbit it","a group of stars that makes a picture in the sky","a planet with many moons","a huge group of stars, gas and dust held together by gravity"], a:3,
+ why:"Our galaxy is the Milky Way, and our whole solar system is inside it."},
+{ex:"Q11", topic:"The eight planets", unit:4,
+ q:"Which planet is farthest from the Sun?",
+ o:["Neptune","Saturn","Uranus","Jupiter"], a:0,
+ why:"Order from the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune."},
+{ex:"Q12", topic:"Physical and chemical properties", unit:1,
+ q:"Iron can react with air and water to form rust. This describes a…",
+ o:["physical property","state of matter","chemical property","mixture"], a:2,
+ why:"A chemical property is only seen when the matter turns into a different kind of matter."},
+{ex:"Q13", topic:"Suspensions and colloids", unit:1,
+ q:"Which statement is correct?",
+ o:["In a colloid, the parts settle to the bottom quickly.","A suspension is evenly mixed, like a solution.","In a suspension, the parts settle to the bottom over time.","Colloids and suspensions are new substances."], a:2,
+ why:"Suspension → the parts settle (muddy water). Colloid → the parts stay spread out (milk, whipped cream)."},
+{ex:"Q14", topic:"Physical or chemical change?", unit:1,
+ q:"What is a physical change?",
+ o:["a change that makes a new substance with different properties","a change in shape, size or state that does not make a new substance","a change that happens only when something burns","a change caused by mixing two chemicals to make bubbles"], a:1,
+ why:"Cutting, melting and dissolving are physical: the substance is still the same substance."},
+{ex:"Q15", topic:"Particles in solids, liquids and gases", unit:1,
+ q:"In which state of matter do the particles stay close together but slide past each other?",
+ o:["gas","solid","liquid","none of them"], a:2, fixed:true,
+ why:"Solid particles only vibrate in place; gas particles fly far apart; liquid particles touch but slide."},
+{ex:"Q16", topic:"Particle models", unit:1,
+ q:"Look at Models X, Y and Z. Which model shows a liquid?",
+ fig:"models",
+ o:["Model Z","Model Y","Model X","none of them"], a:2, fixed:true,
+ why:"Model X: particles close together but not in rows, filling the bottom – a liquid. Y is a gas and Z is a solid."},
+{ex:"Q17", topic:"Mass, distance and gravity", unit:4,
+ q:"Two objects move farther apart. What happens to the gravitational pull between them?",
+ o:["It decreases (gets weaker).","It increases (gets stronger).","It stays the same.","It changes into magnetism."], a:0,
+ why:"More distance → weaker pull. More mass → stronger pull."},
+{ex:"Q18", topic:"The Sun’s path and daylight", unit:4,
+ q:"In summer, the Sun’s path is ________ in the sky and the daytime is ________.",
+ o:["low … short","high … long","low … long","high … short"], a:1,
+ why:"The higher the Sun’s path across the sky, the more hours of daylight."},
+{ex:"Q19", topic:"Moon phases", unit:4,
+ q:"The Moon has moved so that we can see exactly half of its lit side from Earth. Which phase is this?",
+ o:["new moon","quarter moon","full moon","crescent moon"], a:1,
+ why:"Full moon = we see all the lit side. New moon = none of it. Half of it = a quarter moon."},
+{ex:"Q20", topic:"Analysing planet data", unit:4,
+ q:"Use the table. Scientists find a new planet 40 AU from the Sun. Its year would be…",
+ fig:"planets",
+ o:["shorter than Earth’s year","the same as Mercury’s year","longer than Neptune’s year","only 24 hours"], a:2,
+ why:"The farther from the Sun, the longer the year. 40 AU is farther than Neptune (30 AU), so the year is longer than 164.8 Earth years."}
+];
+</script>
+<script>
+/* ---------------- starfield ---------------- */
+(function(){const w=document.getElementById('stars');let h='';
+for(let i=0;i<70;i++){const s=(Math.random()*2.2+1).toFixed(1);
+ h+='<i style="left:'+(Math.random()*100).toFixed(2)+'%;top:'+(Math.random()*100).toFixed(2)
+ +'%;width:'+s+'px;height:'+s+'px;animation-delay:-'+(Math.random()*3.6).toFixed(1)+'s"></i>';}
+w.innerHTML=h;})();
+
+/* ---------------- mascot ---------------- */
+const MOUTH={happy:'M66 118q24 20 48 0',cheer:'M64 112q26 30 52 0q-26 10-52 0',think:'M68 124q24 -12 44 2'};
+function mascot(mood,blush){
+ const m=MOUTH[mood]||MOUTH.happy;
+ return '<defs><radialGradient id="pg'+mood+'" cx="34%" cy="28%">'
+ +'<stop offset="0" stop-color="#8FDBFF"/><stop offset="1" stop-color="#2B6CF6"/></radialGradient></defs>'
+ +'<ellipse cx="90" cy="166" rx="50" ry="7" fill="#2B6CF6" opacity=".16"/>'
+ +'<ellipse cx="90" cy="98" rx="74" ry="19" fill="none" stroke="#FFC23C" stroke-width="9" transform="rotate(-18 90 98)"/>'
+ +'<circle cx="90" cy="92" r="52" fill="url(#pg'+mood+')"/>'
+ +'<path d="M52 72q14-9 26 1t24-3" stroke="#1E54C8" stroke-width="7" fill="none" stroke-linecap="round" opacity=".35"/>'
+ +'<path d="M62 60q18-7 30 2" stroke="#1E54C8" stroke-width="6" fill="none" stroke-linecap="round" opacity=".25"/>'
+ +'<path d="M16 108q34 22 74 14" stroke="#FFC23C" stroke-width="9" fill="none" stroke-linecap="round" transform="rotate(-18 90 98)"/>'
+ +'<circle cx="72" cy="90" r="10" fill="#fff"/><circle cx="110" cy="90" r="10" fill="#fff"/>'
+ +'<circle cx="74" cy="92" r="5" fill="#101B3C"/><circle cx="112" cy="92" r="5" fill="#101B3C"/>'
+ +'<circle cx="76" cy="89" r="1.8" fill="#fff"/><circle cx="114" cy="89" r="1.8" fill="#fff"/>'
+ +(blush?'<ellipse cx="58" cy="106" rx="8" ry="5" fill="#FF8FA0" opacity=".55"/><ellipse cx="124" cy="106" rx="8" ry="5" fill="#FF8FA0" opacity=".55"/>':'')
+ +'<path d="'+m+'" stroke="#101B3C" stroke-width="6" fill="none" stroke-linecap="round"/>'
+ +'<g fill="#FFC23C"><path d="M158 34l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M26 28l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z"/></g>';
+}
+document.getElementById('m1').innerHTML=mascot('happy',1);
+
+/* ---------------- figures ---------------- */
+function dots(pts,r,fill){return pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+fill+'"/>').join('')}
+function modelBox(label,inner){
+ return '<div style="text-align:center"><svg viewBox="0 0 120 120" style="width:112px;height:112px">'
+ +'<circle cx="60" cy="60" r="55" fill="#FFFDF5" stroke="#D8C9A6" stroke-width="3"/>'+inner+'</svg>'
+ +'<div style="font:800 13px Nunito,sans-serif;color:#132051;margin-top:2px">'+label+'</div></div>';
+}
+const FIGS={
+ models:function(){
+  // X = liquid (close together, untidy, filling the bottom)
+  let X=[];for(let r=0;r<4;r++)for(let c=0;c<6;c++){X.push([24+c*14+(r%2?6:0)+(Math.random()*3-1.5),70+r*12+(Math.random()*3-1.5)]);}
+  X=X.filter(p=>Math.hypot(p[0]-60,p[1]-60)<50);
+  // Y = gas (few, far apart)
+  const Y=[[32,34],[74,26],[96,52],[40,70],[66,58],[90,90],[48,100],[22,62],[78,78]];
+  // Z = solid (regular rows)
+  let Z=[];for(let r=0;r<6;r++)for(let c=0;c<6;c++){const x=27+c*13,y=27+r*13;if(Math.hypot(x-60,y-60)<46)Z.push([x,y]);}
+  return '<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">'
+   +modelBox('Model X',dots(X,5.4,'#56C2F5'))
+   +modelBox('Model Y',dots(Y,5.4,'#56C2F5'))
+   +modelBox('Model Z',dots(Z,5.4,'#56C2F5'))+'</div>';
+ },
+ planets:function(){
+  const rows=[['Mercury','0.2','0.4'],['Venus','0.6','0.7'],['Earth','1.0','1.0'],['Mars','1.9','1.5'],
+              ['Jupiter','11.9','5.2'],['Saturn','29.4','9.5'],['Uranus','84.0','19.2'],['Neptune','164.8','30.0']];
+  return '<table><tr><th>Planet</th><th>Length of year<br>(Earth years)</th><th>Distance from Sun<br>(AU)</th></tr>'
+   +rows.map(r=>'<tr><td style="font-weight:800">'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</table>';
+ }
+};
+
+/* ---------------- booklet content ---------------- */
+const BOOK1=[
+ ['Q1','Physical properties','A <b>physical property</b> is something you can observe or measure <b>without changing</b> the material: colour, shape, size, mass, volume, texture, hardness.'],
+ ['Q2','Four properties to name','<b>Conductivity</b> &ndash; lets heat and electricity pass. <b>Magnetism</b> &ndash; pulled by a magnet. <b>Reflectivity</b> &ndash; shiny, bounces light back. <b>Solubility</b> &ndash; dissolves in a liquid.'],
+ ['Q3','Homogeneous / heterogeneous','<b>Homogeneous</b> = evenly mixed, looks the same all the way through (salt water). <b>Heterogeneous</b> = you can see the different parts (salad, trail mix, sand and pebbles).'],
+ ['Q4','Solutions','A <b>solution</b> is a homogeneous mixture. The <b>solute</b> is the part that dissolves (salt); the <b>solvent</b> is what it dissolves in (water).'],
+ ['Q5','Chemical change','A <b>chemical change</b> makes <b>new matter</b> with different properties: burning, rusting, rotting, baking, mixing vinegar and baking soda.'],
+ ['Q6','Signs of a chemical change','New <b>colour</b>, new <b>odour</b>, <b>temperature</b> change, a <b>gas</b> forms (bubbles), a new <b>solid</b> forms. A change of shape is <b>not</b> a sign.'],
+ ['Q7','Shape and volume','<b>Solid</b> &ndash; definite shape and definite volume. <b>Liquid</b> &ndash; definite volume, no definite shape. <b>Gas</b> &ndash; neither.'],
+ ['Q12','Physical vs chemical property','A <b>physical</b> property is seen without changing the matter. A <b>chemical</b> property is only seen when the matter becomes a new kind of matter (ability to burn, ability to rust).'],
+ ['Q13','Suspensions and colloids','<b>Suspension</b> &ndash; the parts settle to the bottom over time (muddy water). <b>Colloid</b> &ndash; the tiny parts stay spread out and do not settle (milk, whipped cream, fog).'],
+ ['Q14','Physical or chemical change?','Ask one question: <b>is there a new substance?</b> No &rarr; physical (cutting, melting, dissolving, boiling). Yes &rarr; chemical (burning, rusting, rotting).'],
+ ['Q15','Particles','<b>Solid</b> &ndash; packed in rows, vibrate in place. <b>Liquid</b> &ndash; close together, slide past each other. <b>Gas</b> &ndash; far apart, move fast and freely, lots of empty space.'],
+ ['Q16','Reading a particle model','Tidy rows &rarr; <b>solid</b>. Touching but untidy, filling the bottom &rarr; <b>liquid</b>. A few dots with big gaps &rarr; <b>gas</b>.']
+];
+const BOOK4=[
+ ['Q8','Earth&rsquo;s gravity','<b>Gravity is a force</b> of attraction between any two objects. On Earth it pulls everything <b>toward the centre of Earth</b>, wherever you stand. It also reaches objects in space, like the Moon.'],
+ ['Q9','Day and night','Earth <b>rotates</b> on its axis once every <b>24 hours</b>. The side facing the Sun has day; the side facing away has night. The Sun only <i>looks</i> like it moves.'],
+ ['Q10','The Milky Way','A <b>galaxy</b> is a huge group of stars, gas and dust held together by gravity. Ours is the <b>Milky Way</b>. Order: Milky Way &rarr; Solar System &rarr; Earth.'],
+ ['Q11','The eight planets','<b>Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.</b> Earth is third; Jupiter is fifth; Neptune is farthest.'],
+ ['Q17','Mass, distance and gravity','More <b>mass</b> &rarr; stronger pull. More <b>distance</b> &rarr; weaker pull. Compare both before you choose.'],
+ ['Q18','The Sun&rsquo;s path','<b>Summer</b> &ndash; the Sun&rsquo;s path is high and the day is long. <b>Winter</b> &ndash; the path is low and the day is short.'],
+ ['Q19','Moon phases','Moon <b>between</b> Sun and Earth &rarr; <b>new moon</b>. Earth <b>between</b> Sun and Moon &rarr; <b>full moon</b>. Moon at the side &rarr; <b>quarter moon</b>.'],
+ ['Q20','Planet data','The <b>farther</b> a planet is from the Sun, the <b>longer its year</b>. Read the table and compare the two columns.']
+];
+const BOOKW=[
+ ['Q21','Mixtures','Define a mixture (a <b>physical</b> combination of two or more <b>substances</b>), say whether it is homogeneous or heterogeneous and give a reason you can see, then plan how to separate one using <b>size</b>, a <b>magnet</b> and a <b>sieve</b>.'],
+ ['Q22','Changes of state','Name <b>melting, freezing, evaporation, condensation</b> on a diagram. Adding energy &rarr; particles move <b>faster</b> and spread out. Removing energy &rarr; particles move <b>slower</b> and come closer.'],
+ ['Q23','Matter, mass and gravity','<b>Matter</b> = anything with mass that takes up space. <b>Mass</b> = the amount of matter. <b>Volume</b> = the space it takes up. On the Moon the <b>mass stays the same</b> but the <b>weight is less</b>, because the Moon&rsquo;s gravity is weaker.'],
+ ['Q24','Solar system and Milky Way','The <b>solar system</b> is the Sun and everything that orbits it. Earth is the <b>third</b> planet. Earth &rarr; solar system &rarr; Milky Way galaxy.']
+];
+function cards(list,colour){return list.map(c=>
+ '<div class="kc" style="border-left-color:'+colour+'"><div class="t">'+c[1]+' <i>exam '+c[0]+'</i></div><p>'+c[2]+'</p></div>').join('')}
+document.getElementById('u1').innerHTML=cards(BOOK1,'#C97A33');
+document.getElementById('u4').innerHTML=cards(BOOK4,'#5B4B8A');
+document.getElementById('uw').innerHTML=cards(BOOKW,'#2B6CF6');
+document.getElementById('key').innerHTML=QUESTIONS.map((q,i)=>
+ '<div class="ki"><span class="ex">'+q.ex+'</span><span class="ans">\u2713</span>'
+ +'<div><b>'+q.o[q.a]+'</b><em>'+q.why+'</em></div></div>').join('');
+
+/* ---------------- quiz ---------------- */
+const $=id=>document.getElementById(id);
+let order=[],idx=0,score=0,log=[],student='',klass='',locked=false,t0=0;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function prep(){
+ order=shuffle(QUESTIONS.map((q,i)=>i)).map(i=>{
+   const q=QUESTIONS[i];
+   let opts=q.o.map((t,k)=>({t:t,ok:k===q.a}));
+   if(!q.fixed){
+     const last=opts.filter(o=>/^none of/i.test(o.t));
+     let rest=shuffle(opts.filter(o=>!/^none of/i.test(o.t)));
+     opts=rest.concat(last);
+   }
+   return {q:q,opts:opts};
+ });
+}
+function show(sec){['start','quiz','result','book'].forEach(s=>$(s).classList.toggle('hide',s!==sec));
+ $('tabExam').classList.toggle('on',sec!=='book');$('tabBook').classList.toggle('on',sec==='book');
+ window.scrollTo({top:0,behavior:'smooth'});}
+function render(){
+ const it=order[idx],q=it.q;
+ $('cnt').textContent=(idx+1)+' / '+order.length;
+ $('prog').style.width=(idx/order.length*100)+'%';
+ $('pts').innerHTML='&#11088; '+score;
+ $('topic').innerHTML='<span class="t-ex">Exam '+q.ex+'</span>'
+   +'<span class="'+(q.unit===1?'t-u1':'t-u4')+'">'+(q.unit===1?'Unit 1 &middot; Investigating Matter':'Unit 4 &middot; Earth and Space')+'</span>'
+   +'<span style="background:#EAF1FF;color:#2B6CF6">'+q.topic+'</span>';
+ $('qt').textContent=q.q;
+ if(q.fig){$('fig').innerHTML=FIGS[q.fig]();$('fig').classList.remove('hide')}else{$('fig').classList.add('hide')}
+ $('opts').innerHTML=it.opts.map((o,k)=>
+   '<button class="opt" type="button" data-k="'+k+'"><span class="ltr">'+'ABCD'[k]+'</span><span>'+o.t+'</span></button>').join('');
+ [...$('opts').children].forEach(b=>b.addEventListener('click',pick));
+ $('fb').classList.add('hide');$('next').classList.add('hide');locked=false;
+}
+function pick(e){
+ if(locked)return;locked=true;
+ const it=order[idx],k=+e.currentTarget.dataset.k,right=it.opts[k].ok;
+ const btns=[...$('opts').children];
+ btns.forEach((b,i)=>{b.disabled=true;if(it.opts[i].ok)b.classList.add('ok');});
+ if(!right)e.currentTarget.classList.add('no');
+ if(right)score+=3;
+ const ci=it.opts.findIndex(o=>o.ok);
+ log.push({ex:it.q.ex,topic:it.q.topic,q:it.q.q,right:right,chose:it.opts[k].t,correct:it.opts[ci].t,why:it.q.why});
+ $('m2').innerHTML=mascot(right?'cheer':'think',right?1:0);
+ $('fb').className='fb '+(right?'good':'bad');
+ $('fbt').textContent=right?'Correct! +3 marks':'Not this time';
+ $('fbx').innerHTML=(right?'':'<b>'+'ABCD'[ci]+' &ndash; '+it.opts[ci].t+'</b><br>')+it.q.why;
+ $('pts').innerHTML='&#11088; '+score;
+ $('prog').style.width=((idx+1)/order.length*100)+'%';
+ $('next').textContent=idx===order.length-1?'See my result →':'Next question →';
+ $('next').classList.remove('hide');
+ $('fb').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('next').addEventListener('click',()=>{ if(idx<order.length-1){idx++;render()} else finish(); });
+function finish(){
+ const pct=Math.round(score/(order.length*3)*100);
+ const mins=Math.max(1,Math.round((Date.now()-t0)/60000));
+ $('m3').innerHTML=mascot(pct>=70?'cheer':'happy',1);
+ $('rName').textContent=student+' · '+klass;
+ $('rScore').innerHTML=score+'<small> / '+(order.length*3)+'</small>';
+ const st=pct>=90?5:pct>=75?4:pct>=60?3:pct>=40?2:1;
+ $('rStars').textContent='⭐'.repeat(st)+'☆'.repeat(5-st);
+ const msg=pct>=90?'Outstanding! You are ready for Monday.':pct>=75?'Great work – you are above the goal.'
+   :pct>=60?'Good. You passed the 60% goal – now fix the ones you missed.'
+   :pct>=40?'Keep going. Read the booklet, then try again.':'Start with the revision booklet, then try again.';
+ $('rMsg').textContent=msg+'  ('+pct+'% · '+mins+' min)';
+ let best=0;try{best=+(localStorage.getItem('g5sci_best')||0)}catch(e){}
+ if(score>best){try{localStorage.setItem('g5sci_best',score)}catch(e){} $('best').textContent='New personal best!';}
+ else $('best').textContent='Your best so far: '+best+' / 60';
+ const wrong=log.filter(l=>!l.right);
+ $('rv').innerHTML='<h3>Review – '+(wrong.length?wrong.length+' to look at again':'you got every question right!')+'</h3>'
+  +log.map(l=>'<div class="rvi"><span class="m '+(l.right?'y':'n')+'">'+(l.right?'✓':'✕')+'</span>'
+   +'<div><b>'+l.ex+' · '+l.topic+'</b><br>'+l.q
+   +(l.right?'':'<br><em>You chose: '+l.chose+'</em><br><b>Correct: '+l.correct+'</b>')
+   +'<br><em>'+l.why+'</em></div></div>').join('');
+ show('result');
+}
+$('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ student=$('nm').value.trim()||'Scientist';klass=$('sec').value;
+ prep();idx=0;score=0;log=[];t0=Date.now();render();show('quiz');
+});
+$('again').addEventListener('click',()=>{prep();idx=0;score=0;log=[];t0=Date.now();render();show('quiz')});
+$('home').addEventListener('click',()=>{$('nm').value='';show('start')});
+$('toBook').addEventListener('click',()=>show('book'));
+$('tabBook').addEventListener('click',()=>show('book'));
+$('bookToExam').addEventListener('click',()=>show(log.length&&idx===order.length-1?'result':'start'));
+$('tabExam').addEventListener('click',()=>show(order.length&&!$('result').classList.contains('hide')?'result':(order.length&&idx<order.length?'quiz':'start')));
+if(!/claude/i.test(location.hostname)&&location.protocol!=='about:'){$('dl').classList.remove('hide');}
+$('copyKey').addEventListener('click',async e=>{
+ const txt='Grade 5 Science – Mock exam answer key\n\n'+QUESTIONS.map(q=>
+   q.ex+'  \u2713  '+q.o[q.a]+'\n     '+q.why).join('\n\n');
+ try{await navigator.clipboard.writeText(txt);e.target.textContent='Copied!';
+   setTimeout(()=>e.target.textContent='Copy the answer key',1800);}
+ catch(err){e.target.textContent='Could not copy';setTimeout(()=>e.target.textContent='Copy the answer key',1800);}
+});
+</script>
+</body>
+</html>
